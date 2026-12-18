@@ -2,67 +2,120 @@ English | [简体中文](./README.zh-CN.md)
 
 # SwiftScholar (文枢学术) Agent Skills
 
-Official Agent Skills suite for **SwiftScholar (文枢学术)** academic research CLIs by Psychoscales.
+Official Agent Skills suite for **[SwiftScholar (文枢学术)](https://www.psychoscales.com/en/swiftscholar)** academic research workflows by [Psychoscales](https://www.psychoscales.com/en) ([All Psychoscales CLIs](https://www.psychoscales.com/en/cli)).
 
-Designed for AI coding and research agents (Claude Code, Codex, Cursor, OpenClaw, and other [Agent Skills](https://agentskills.io) compatible hosts), this skill helps agents turn paper-related user goals into organized workflows around SwiftScholar's paper-material capabilities. CLI implementation details are maintained by the CLI project, not duplicated here.
+Built for Claude Code, Codex, Cursor, OpenClaw, and other [Agent Skills](https://agentskills.io) compatible hosts, this suite turns high-frequency academic research workflows into **scenario-focused, progressive-disclosure skills** powered by SwiftScholar CLIs for both single-paper work and parallel subagent batches.
 
-## Installation
+## Design Principles
 
-### Install Skills (`skills.sh`)
+1. **Progressive Disclosure (L1 / L2 / L3)**:
+   - **L1 (Frontmatter)**: Concise triggers + explicit sibling boundaries to prevent skill routing collisions.
+   - **L2 (`SKILL.md`, ≤ 150 lines)**: Decision tree, required CLIs/install pointers, core workflow, and single-writer guardrails only.
+   - **L3 (`prompts/`, `templates/`, `references/`)**: Subagent prompt templates, output skeletons, fidelity guardrails, and checklists loaded only on the active branch (or directly read by isolated subagents).
+2. **Explicit CLI Showcase + Runtime `--help` Discovery**:
+   - Each skill clearly declares which companion CLIs it pairs with, what each CLI does, and how to install it, while keeping **zero CLI flags, subcommands, JSON schemas, or Zotero backend internals hardcoded** inside `skills/`. Agents inspect the installed CLI's built-in `--help` at runtime.
+3. **Self-Contained Skills**:
+   - Shared references (`_shared/references/`) are synced into every skill that uses them so installing a single skill via `--skill <name>` never leaves broken links.
 
-Install all skills in the SwiftScholar suite:
+## Installation (`skills.sh`)
+
+Install the full SwiftScholar skills suite:
 
 ```bash
 npx skills add psychoscales/swiftscholar
 ```
 
-Or install the scenario-orchestration skill explicitly:
+Or install individual scenario skills:
 
 ```bash
 npx skills add psychoscales/swiftscholar --skill swiftscholar
+npx skills add psychoscales/swiftscholar --skill swiftscholar-read
+npx skills add psychoscales/swiftscholar --skill swiftscholar-zotero
+npx skills add psychoscales/swiftscholar --skill swiftscholar-compare
+npx skills add psychoscales/swiftscholar --skill swiftscholar-digest
+npx skills add psychoscales/swiftscholar --skill swiftscholar-migrate
 ```
 
-### CLI Capability
+## Companion CLIs & Quick Install
 
-When a user scenario requires remote paper material, the skill invokes the SwiftScholar paper-material CLI. The CLI project owns its installation, arguments, sources, output, and runtime behavior; use the currently installed capability as the source of truth.
+Install **`paper-fetch`** (available on npm) so your agent can fetch local PDFs and native embedded figures from academic links/DOIs:
 
-## Available Skill
+```bash
+npm install -g @psychoscales/vowbook-paper-fetch
+# If a regional mirror (e.g. npmmirror) returns 404, install from the official registry:
+# npm install -g @psychoscales/vowbook-paper-fetch --registry=https://registry.npmjs.org
+# Verify installation and inspect available commands/options:
+paper-fetch --help
+```
 
-| Skill | Capability | Purpose | When to Use |
+Or try a one-shot run via `npx`: `npx --yes @psychoscales/vowbook-paper-fetch --help` (add `--registry=https://registry.npmjs.org` if your mirror hasn't synced yet).
+
+### SwiftScholar CLI Family
+
+| CLI | Purpose | Distribution / Install | Product & Docs |
 | --- | --- | --- | --- |
-| [`swiftscholar`](./skills/swiftscholar/SKILL.md) | SwiftScholar paper-material CLI | User-scenario orchestration: identify the paper task, prepare one or more papers, organize handoffs, and continue with the requested downstream workflow | Collecting papers, preparing a literature set, or preparing paper material for a later research task |
+| **`paper-fetch`**<br>*(Paper Fetch / 论文获取)* | Downloads local PDFs and native embedded figures from **226+ academic sources** (arXiv, Nature, IEEE Xplore, ScienceDirect, PubMed, ACM DL, Springer, CNKI, etc.) via URL/DOI, with reusable browser login sessions for gated papers | `npm install -g @psychoscales/vowbook-paper-fetch` | [Product](https://www.psychoscales.com/en/cli/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
+| **`vowbook-rss`**<br>*(Paper Feed / 论文订阅)* | Subscribes to journals and preprint feeds (arXiv, Nature, etc.) and pulls only newly published unread entries for agent screening | Included in [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) | [Product](https://www.psychoscales.com/en/cli/vowbook-rss) |
+| **`vowbook-practice`**<br>*(Practice / 练习)* | Turns lecture notes or reading takeaways into interactive browser multiple-choice quizzes with local answer history *(companion study CLI, not required by the 6 reading skills)* | Part of the [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) CLI ecosystem | [Product](https://www.psychoscales.com/en/cli/vowbook-practice) |
+
+Explore the full catalog at [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) and [All Psychoscales CLIs](https://www.psychoscales.com/en/cli).
+
+> **External Companion (Zotero)**: `swiftscholar-zotero`, `swiftscholar-compare`, and `swiftscholar-migrate` work alongside any user-installed **Zotero CLI or MCP server** (discovered via `--help` or tool schema at runtime). Zotero is a trademark of its owner and is not affiliated with Psychoscales.
+
+## Available Skills
+
+| Skill | Scenario Focus | Companion CLIs | Key Capabilities & Templates |
+| --- | --- | --- | --- |
+| [`swiftscholar`](./skills/swiftscholar/SKILL.md) | Hub orchestrator & batch prep | `paper-fetch` *(for remote URLs/DOIs)*, optional `vowbook-rss` | Intent routing, single/batch material prep, auth-wall resume, subagent batch orchestration & compact handoff contract |
+| [`swiftscholar-read`](./skills/swiftscholar-read/SKILL.md) | Single/batch reading & local archive | `paper-fetch` *(optional for local PDFs; required for URLs/DOIs)* | 7-chapter deep read, 1-page quick brief, on-demand section/bilingual/formula verification, topic-folder Markdown archive, parallel subagent prompt |
+| [`swiftscholar-zotero`](./skills/swiftscholar-zotero/SKILL.md) | Bidirectional Zotero workflow | `paper-fetch` *(for URLs/DOIs/backfill)* + user's Zotero CLI/MCP | New papers → Zotero collection + child note; existing Zotero collection backfill; narrow-pane HTML template; parent-only serial Zotero writes |
+| [`swiftscholar-compare`](./skills/swiftscholar-compare/SKILL.md) | Multi-paper comparison & group meetings | `paper-fetch` *(for URLs/DOIs)*, optional Zotero CLI/MCP | 2-stage per-paper parallel extraction → parent synthesis (`compare-matrix`, Related Work, `group-meeting` brief) with apples-to-apples caveats |
+| [`swiftscholar-digest`](./skills/swiftscholar-digest/SKILL.md) | Topic tracking & Paper Daily | `vowbook-rss` *(recommended feed)* + `paper-fetch` *(Top-K only)* | Filter-before-fetch 2-stage pipeline: rank metadata/abstracts first, fetch & read only Top K picks into a daily/weekly digest |
+| [`swiftscholar-migrate`](./skills/swiftscholar-migrate/SKILL.md) | Web export → CLI + Skill transition | Core needs none; optional `paper-fetch`, `vowbook-rss`, Zotero CLI/MCP | Fast inventory of `aipaper-export-*.zip`, zero-re-read migration to local topic library and/or Zotero, and activation of recovery/compare/digest workflows |
 
 ## Quick Start Examples
 
-After installing the skill, describe the user's goal in natural language:
+- **Collect & prepare materials (`swiftscholar`)**:
+  > Collect these 5 papers, keep their sources tracked, and tell me if any item needs login verification.
+- **Deep read into local topic folder (`swiftscholar-read`)**:
+  > Deep-read these 4 papers in parallel into my `VLA/` topic folder, or just verify Equation (3) and Table 2 from Section 3.2 in bilingual mode.
+- **Bidirectional Zotero deep-read (`swiftscholar-zotero`)**:
+  > Import these 6 links/PDFs into my Zotero `Cold-Start` collection with deep-read child notes — or scan `Cold-Start` and backfill notes for any item missing one.
+- **Cross-paper comparison & group meeting (`swiftscholar-compare`)**:
+  > Compare all 5 papers in my `world-models/` folder and generate a method/experiment matrix and a group-meeting briefing.
+- **Paper Daily filter-then-read (`swiftscholar-digest`)**:
+  > Screen today's candidate papers on LLM reasoning, pick the Top 3, and only fetch/read those into today's Paper Daily.
+- **Migrate Web export (`swiftscholar-migrate`)**:
+  > Inventory my unpacked `aipaper-export` directory and migrate it cleanly into my local topic library and Zotero without re-running existing analyses.
 
-- **Prepare one paper:**
-  > Prepare this paper so I can read it later.
-- **Prepare a literature set:**
-  > Collect these five papers as a research set and tell me which materials were unavailable.
-- **Prepare and continue:**
-  > Prepare these three papers, then hand them to the next task for a comparison of their methods and experiments.
-- **Use local material:**
-  > I already have the PDF locally. Continue this research task from that material.
-- **Resume after access is granted:**
-  > This paper needs sign-in to prepare. Continue the original task after I finish verification.
-
-## Repository Structure & Roadmap
+## Repository Structure
 
 ```text
 swiftscholar/
 ├── LICENSE
 ├── README.md
 ├── README.zh-CN.md
+├── _shared/
+│   └── references/              # Canonical shared fidelity, table, terminology & checklist rules
+├── scripts/
+│   └── sync-and-validate.py     # Sync _shared/references and validate suite invariants
 └── skills/
-    └── swiftscholar/
-        └── SKILL.md
+    ├── swiftscholar/            # Hub orchestrator + batch/subagent handoff contracts
+    ├── swiftscholar-read/       # Deep read, quick brief, on-demand verify + subagent prompt
+    ├── swiftscholar-zotero/     # Bidirectional Zotero flow + HTML template + serial write rules
+    ├── swiftscholar-compare/    # 2-stage extract → compare matrix / group-meeting synthesis
+    ├── swiftscholar-digest/     # 2-stage abstract screening → selective Top-K digest
+    └── swiftscholar-migrate/    # Web export archive inventory & lossless local/Zotero migration
 ```
 
-The published skill focuses on user-scenario orchestration around SwiftScholar's paper-material CLI. It does not include paper-reading, translation, review, or note-taking guidance. Future research-task skills can be added independently.
+Maintenance check:
+
+```bash
+python3 scripts/sync-and-validate.py --sync
+```
 
 ## License
 
 The Agent Skills and documentation in this repository are licensed under the [MIT License](./LICENSE).
 
-The underlying `@psychoscales/vowbook-paper-fetch` binary packages are distributed under their own package license on npm.
+Any underlying CLI binaries (such as `@psychoscales/vowbook-paper-fetch`, `vowbook-rss`, and `vowbook-practice`) are maintained and licensed separately by [SwiftScholar / Psychoscales](https://www.psychoscales.com/en/swiftscholar).

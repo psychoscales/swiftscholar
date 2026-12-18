@@ -2,67 +2,120 @@
 
 # SwiftScholar（文枢学术）Agent Skills
 
-心尺科技（Psychoscales）旗下 **文枢学术（SwiftScholar）** 系列科研 CLI 套件的官方 Agent Skills 仓库。
+心尺科技（[Psychoscales](https://www.psychoscales.com/zh)）旗下 **[文枢学术（SwiftScholar）](https://www.psychoscales.com/zh/swiftscholar)** 系列科研工作流的官方 Agent Skills 套件（查看[全部 CLI 产品](https://www.psychoscales.com/zh/cli)）。
 
-本仓库面向 Claude Code、Codex、Cursor、OpenClaw 及其他兼容 [Agent Skills](https://agentskills.io) 规范的宿主环境，帮助 Agent 围绕文枢学术的论文材料能力构建用户场景：识别论文任务、准备单篇或多篇材料、组织后续研究步骤，并将材料交给用户指定的下游任务或模板。具体 CLI 的参数、输出和实现由 CLI 项目维护，不在本 Skill 中重复定义。
+面向 Claude Code、Codex、Cursor、OpenClaw 及其他兼容 [Agent Skills](https://agentskills.io) 规范的宿主环境，围绕高频科研场景拆分出 **6 个自包含 Skill**，搭配文枢学术配套 CLI 工具，采用**三层渐进式披露**并原生支持**批量 Subagent 并行编排**。
 
-## 安装
+## 核心设计原则
 
-### 安装 Skills（`skills.sh`）
+1. **三层渐进式披露（L1 / L2 / L3）**：
+   - **L1（Frontmatter 元数据）**：精炼中英文触发词 + 明确的非本职边界，避免多 Skill 路由冲突。
+   - **L2（`SKILL.md`，严格 ≤ 150 行）**：仅放意图决策树、配套 CLI 依赖与安装指引、主流程和单写者红线，不把长模板塞进常驻上下文。
+   - **L3（`prompts/`、`templates/`、`references/`）**：批量 Subagent 任务提示词模板、输出骨架、学术忠实红线与交付清单，命中分支时由主代理或隔离后的子代理按需读取。
+2. **显式 CLI 导流 + 运行时 `--help` 自发现**：
+   - 每个 Skill 均明确列出所需的配套 CLI、功能简介与简单安装/获取方式，同时在 `skills/` 内**不硬编码**任何 CLI 参数标志、子命令、JSON 输出结构或 Zotero 后端实现；Agent 统一在运行时先查看本地 CLI 的 `--help`。
+3. **单 Skill 独立可安装**：
+   - 公共规则统一在 `_shared/references/` 维护，并通过校验脚本同步进各自 Skill 的 `references/`，确保通过 `--skill <name>` 单独安装任意一个 Skill 时也不存在断链。
 
-安装文枢学术套件中的全部 Skill：
+## 安装（`skills.sh`）
+
+安装全套文枢学术 Skills：
 
 ```bash
 npx skills add psychoscales/swiftscholar
 ```
 
-或按需安装场景编排 Skill：
+或按需单独安装某一个场景 Skill：
 
 ```bash
 npx skills add psychoscales/swiftscholar --skill swiftscholar
+npx skills add psychoscales/swiftscholar --skill swiftscholar-read
+npx skills add psychoscales/swiftscholar --skill swiftscholar-zotero
+npx skills add psychoscales/swiftscholar --skill swiftscholar-compare
+npx skills add psychoscales/swiftscholar --skill swiftscholar-digest
+npx skills add psychoscales/swiftscholar --skill swiftscholar-migrate
 ```
 
-### CLI 能力
+## 配套 CLI 工具与快速安装
 
-`swiftscholar` Skill 会在需要准备远程论文材料时调用文枢学术论文材料 CLI。CLI 的安装、参数、来源、输出和运行时行为由 CLI 项目维护；使用时以当前安装版本提供的帮助和接口为准。
+安装 **`paper-fetch`**（已发布至 npm），让你的 Agent 直接从论文链接或 DOI 拉取本地 PDF 与原文插图：
 
-## 包含的 Skill
+```bash
+npm install -g @psychoscales/vowbook-paper-fetch
+# 若国内镜像源（如 npmmirror）暂未同步返回 404，可指定官方源安装：
+# npm install -g @psychoscales/vowbook-paper-fetch --registry=https://registry.npmjs.org
+# 验证安装并查看可用命令与参数：
+paper-fetch --help
+```
 
-| Skill | 依赖 CLI | 定位 | 适用场景 |
+也可以通过 `npx` 临时体验：`npx --yes @psychoscales/vowbook-paper-fetch --help`（镜像源 404 时同样加 `--registry=https://registry.npmjs.org`）。
+
+### 文枢学术 CLI 家族
+
+| CLI | 核心能力简介 | 安装 / 获取方式 | 产品主页与文档 |
 | --- | --- | --- | --- |
-| [`swiftscholar`](./skills/swiftscholar/SKILL.md) | SwiftScholar 论文材料 CLI | 用户场景编排：识别论文任务、准备单篇或多篇材料、组织任务衔接并交付下游工作流 | 收集论文、准备文献集、为后续研究任务准备单篇或多篇论文材料 |
+| **`paper-fetch`**<br>*（论文获取）* | 给它论文链接或 DOI，从 **226+ 学术来源**（arXiv、Nature、IEEE Xplore、ScienceDirect、PubMed、ACM DL、Springer、CNKI 等）下载本地 PDF 与原文插图；遇到登录或验证墙时打开本地浏览器等你登录一次并长期复用会话 | `npm install -g @psychoscales/vowbook-paper-fetch` | [产品页](https://www.psychoscales.com/zh/cli/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
+| **`vowbook-rss`**<br>*（论文订阅）* | 订阅期刊与预印本（arXiv、Nature 等），每次只拉取新发表的未读论文条目交给 Agent 初筛，控制全文下载成本 | 包含在[文枢学术 SwiftScholar](https://www.psychoscales.com/zh/swiftscholar)中 | [产品页](https://www.psychoscales.com/zh/cli/vowbook-rss) |
+| **`vowbook-practice`**<br>*（练习）* | 根据讲义或精读笔记自动出题，在本地浏览器打开交互式选择题练习并保留答题历史*（配套学习 CLI，上述 6 个读论文 Skill 不强制依赖）* | 属于[文枢学术 SwiftScholar](https://www.psychoscales.com/zh/swiftscholar) CLI 生态 | [产品页](https://www.psychoscales.com/zh/cli/vowbook-practice) |
 
-## 快速上手示例
+更多说明请访问[文枢学术 SwiftScholar 官网](https://www.psychoscales.com/zh/swiftscholar)与[全部 CLI 产品](https://www.psychoscales.com/zh/cli)。
 
-安装 Skill 后，可直接在对话中向你的 Agent 描述用户目标：
+> **第三方搭配工具（Zotero）**：`swiftscholar-zotero`、`swiftscholar-compare` 与 `swiftscholar-migrate` 可搭配你本地已安装的任意 **Zotero CLI 或 MCP Server** 使用（运行时通过 `--help` 或工具 Schema 自动识别）。Zotero 为其所有者的商标，与心尺科技无关联。
 
-- **准备单篇论文：**
-  > 把这篇论文准备好，后面我再自己看。
-- **准备文献集：**
-  > 收集这五篇论文，整理成一个研究文献集，告诉我哪些材料没有准备成功。
-- **准备后继续研究：**
-  > 把这三篇论文准备好，然后交给后续任务比较它们的方法和实验。
-- **使用本地材料：**
-  > 我已经有本地 PDF，直接基于它继续这个研究任务。
-- **处理中断：**
-  > 这篇论文需要登录才能获取，完成验证后继续原来的任务。
+## 包含的 Skills
 
-## 仓库结构与演进说明
+| Skill | 核心场景定位 | 配套 CLI | 关键能力与模板 |
+| --- | --- | --- | --- |
+| [`swiftscholar`](./skills/swiftscholar/SKILL.md) | 总编排 Hub 与批量备料 | `paper-fetch`*（远程链接/DOI 必需）*，可选 `vowbook-rss` | 场景路由表、单篇/批量备料与可读性预检、登录验证中断恢复、通用 Subagent 派发与紧凑回报契约 |
+| [`swiftscholar-read`](./skills/swiftscholar-read/SKILL.md) | 单篇/批量精读与本地课题归档 | `paper-fetch`*（本地 PDF 可选；链接/DOI 必需）* | 七章深度精读、一页纸速览卡、按需局部原文/双语/公式核对、课题目录落盘、批量 Subagent 提示词模板 |
+| [`swiftscholar-zotero`](./skills/swiftscholar-zotero/SKILL.md) | 双向 Zotero 精读流 | `paper-fetch`*（链接/DOI/补 PDF）* + 本地 Zotero CLI/MCP | 新文献入库建子笔记 + 存量 Zotero 集合补齐未精读条目；窄栏速览 HTML 模板；子代理隔离生成 + 主代理串行写库 |
+| [`swiftscholar-compare`](./skills/swiftscholar-compare/SKILL.md) | 多篇横向对比与组会汇报 | `paper-fetch`*（链接/DOI 必需）*，可选 Zotero CLI/MCP | 两阶段「并行单篇抽齐证据 → 主代理综合」；对比矩阵、Related Work 草稿、组会汇报大纲与口径不可直比提醒 |
+| [`swiftscholar-digest`](./skills/swiftscholar-digest/SKILL.md) | 追新筛选与 Paper Daily | `vowbook-rss`*（推荐订阅）* + `paper-fetch`*（仅 Top K）* | 先按标题/摘要打分初筛，再仅对 Top K 调备料与并行精读的成本控制流水线 |
+| [`swiftscholar-migrate`](./skills/swiftscholar-migrate/SKILL.md) | 网页版导出包无损迁移与过渡 | 核心迁移无需额外 CLI；可选 `paper-fetch`、`vowbook-rss`、Zotero CLI/MCP | 极速盘点 `aipaper-export-*.zip`、零重跑迁入本地课题库/Zotero，并激活补抓、横向对比与追新工作流 |
+
+## 典型场景示例
+
+- **批量备料与异常排查（`swiftscholar`）**：
+  > 把这 5 篇论文准备好，保留对应来源，如果有需要登录验证的论文停下来告诉我。
+- **批量精读进本地课题目录 / 局部核对（`swiftscholar-read`）**：
+  > 把这 4 篇按七章精读存到我的 `VLA/` 课题文件夹里；或者：只把这篇第 3.2 节公式和 Table 2 做中英双语核对。
+- **双向 Zotero 精读工作流（`swiftscholar-zotero`）**：
+  > 把这批链接/本地 PDF 导入 Zotero 的 `冷启动` 集合并挂上精读子笔记；或者：扫描我 Zotero 的 `冷启动` 集合，把还没精读的条目全部补上子笔记。
+- **课题横向对比与组会汇报（`swiftscholar-compare`）**：
+  > 对比我 `world-models/` 目录下这 5 篇论文，输出方法/实验对比矩阵和一份组会汇报大纲。
+- **追新筛选与科研日报（`swiftscholar-digest`）**：
+  > 帮我扫一遍今天这批候选论文，按「推理/长上下文」相关性打分，只把 Top 3 拉下来精读生成 Paper Daily。
+- **迁移网页版导出包（`swiftscholar-migrate`）**：
+  > 帮我盘点并迁移这个 `aipaper-export` 导出目录到本地课题库和 Zotero，直接复用已有精读不重跑。
+
+## 仓库结构
 
 ```text
 swiftscholar/
 ├── LICENSE
 ├── README.md
 ├── README.zh-CN.md
+├── _shared/
+│   └── references/              # 公共权威规则（忠实红线、HTML 表格、术语对照、交付清单）
+├── scripts/
+│   └── sync-and-validate.py     # 同步共享规则并校验全套 Skill 约束
 └── skills/
-    └── swiftscholar/
-        └── SKILL.md
+    ├── swiftscholar/            # 总编排 Hub + 批量协调/Subagent 紧凑回报契约
+    ├── swiftscholar-read/       # 精读/速览/局部核对 + 批量子代理模板
+    ├── swiftscholar-zotero/     # 双向 Zotero 精读流 + HTML 子笔记模板 + 主代理串行写库规则
+    ├── swiftscholar-compare/    # 多篇先抽后合 + 横向对比矩阵 / 组会汇报模板
+    ├── swiftscholar-digest/     # 两阶段先筛后拉 + Paper Daily 模板
+    └── swiftscholar-migrate/    # 导出包秒级盘点 + 本地课题库 / Zotero 无损迁移
 ```
 
-本仓库采用 `skills/` 目录规范组织。当前发布的 `swiftscholar` Skill 聚焦用户场景和论文材料 CLI 的联动，不包含具体论文精读、翻译、审稿或笔记模板。后续如发布独立研究任务 Skill，可在此目录中单独维护。
+维护校验命令：
+
+```bash
+python3 scripts/sync-and-validate.py --sync
+```
 
 ## 许可证
 
 本仓库中的 Agent Skills 与文档采用 [MIT License](./LICENSE) 开源。
 
-底层的 `@psychoscales/vowbook-paper-fetch` 二进制包在 npm 上按其各自包内声明的许可证分发。
+底层各独立 CLI 工具（如 `@psychoscales/vowbook-paper-fetch`、`vowbook-rss`、`vowbook-practice`）由[文枢学术 SwiftScholar / 心尺科技](https://www.psychoscales.com/zh/swiftscholar)按各自软件包许可证单独分发与维护。
