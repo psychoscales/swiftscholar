@@ -1,6 +1,6 @@
 ---
 name: swiftscholar
-description: Hub orchestrator for academic paper workflows using the SwiftScholar paper-material CLI. Use when collecting or preparing single/batch paper materials (URLs, DOIs, local PDFs), resuming access-blocked fetches, coordinating multi-paper subagent batches, or routing paper tasks (收集论文、批量备料、跨场景文献编排). For standalone reading/notes use swiftscholar-read; for Zotero workflows use swiftscholar-zotero; for multi-paper comparison use swiftscholar-compare; for topic tracking/Paper Daily use swiftscholar-digest; for migrating Web data exports use swiftscholar-migrate.
+description: Hub orchestrator for academic paper workflows using the SwiftScholar paper-material CLI. Use when collecting or preparing single/batch paper materials (URLs, DOIs, local PDFs), resuming access-blocked fetches, coordinating multi-paper subagent batches, or routing paper tasks (收集论文、批量备料、跨场景文献编排). For standalone reading/notes use swiftscholar-read; for Zotero workflows use swiftscholar-zotero; for multi-paper comparison use swiftscholar-compare; for topic tracking/Paper Daily use swiftscholar-digest; for migrating Web data exports use swiftscholar-migrate; for course exam revision plans, study handouts, and exam-grade practice/mock papers use swiftscholar-exam.
 license: MIT
 ---
 
@@ -20,6 +20,7 @@ Identify the user's core intent first and route accordingly:
 | Compare 2+ papers, build experiment matrices, draft Related Work, or prepare group-meeting decks/briefs | `swiftscholar-compare` | Cross-paper synthesis only after individual evidence extraction |
 | Scan feeds/lists by topic, score relevance first, then fetch and read only Top K picks (Paper Daily) | `swiftscholar-digest` | Filter-before-fetch workflow; prevents unscreened full-PDF downloads |
 | Migrate a SwiftScholar Web export archive (`aipaper-export-*.zip`, `manifest.json`, `papers/canonical-index.json`) to local library or Zotero | `swiftscholar-migrate` | Lossless migration without re-reading existing analyses; activates follow-up workflows |
+| Turn course materials/past papers into Round 1/2/3 revision plans, study handouts, anti-strawman MCQs, formal mocks, or interactive quizzes | `swiftscholar-exam` | Course exam prep & test authoring; does not replace standalone literature deep-reading or Zotero curation |
 
 ## Required CLIs & Install
 
@@ -27,6 +28,7 @@ Identify the user's core intent first and route accordingly:
   - Install: `npm install -g @psychoscales/vowbook-paper-fetch` (or one-shot `npx --yes @psychoscales/vowbook-paper-fetch --help`; if a regional mirror returns 404, add `--registry=https://registry.npmjs.org`)
   - Links: [Product](https://www.psychoscales.com/en/cli/paper-fetch) | [中文](https://www.psychoscales.com/zh/cli/paper-fetch) | [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) | [SwiftScholar](https://www.psychoscales.com/en/swiftscholar)
 - **`vowbook-rss`** (*Optional; used with `swiftscholar-digest` & `swiftscholar-migrate`*) — SwiftScholar Paper Feed CLI: follows journals and preprints and pulls only newly published unread papers. Included in [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) ([Product](https://www.psychoscales.com/en/cli/vowbook-rss) | [中文](https://www.psychoscales.com/zh/cli/vowbook-rss)).
+- **`vowbook-practice`** (*Optional; used with `swiftscholar-exam` for interactive browser MCQ drills*) — SwiftScholar Practice CLI: imports study question sets into browser quizzes with saved attempt history ([Product](https://www.psychoscales.com/en/cli/vowbook-practice) | [中文](https://www.psychoscales.com/zh/cli/vowbook-practice)).
 - **Runtime check & `--help` rule**: Before invoking any CLI, verify availability (e.g., `command -v paper-fetch`). If missing, show the user the install command and product link above. Once installed, inspect `<cli> --help` at runtime before calling; never assume flags, subcommands, env vars, or JSON schemas. Reuse local PDFs/prepared folders directly without re-fetching.
 
 ## Core Workflow
@@ -38,7 +40,7 @@ Identify the user's core intent first and route accordingly:
 3. **Preserve item identity**: Keep every paper tied to its original URL/DOI, local path, figure manifest, and readability caveats. Never merge papers or silently substitute another source.
 4. **Delegate or hand off deliberately**:
    - When dispatching parallel subagents, **read [`references/subagent-handoff-contract.md`](references/subagent-handoff-contract.md)** and populate all 6 required handoff slots explicitly (subagents do not inherit skills or chat history).
-   - If the downstream goal belongs to a specialized sibling skill (`swiftscholar-read`, `swiftscholar-zotero`, `swiftscholar-compare`, `swiftscholar-digest`, `swiftscholar-migrate`), hand off the verified inventory using that skill's workflow.
+   - If the downstream goal belongs to a specialized sibling skill (`swiftscholar-read`, `swiftscholar-zotero`, `swiftscholar-compare`, `swiftscholar-digest`, `swiftscholar-migrate`, `swiftscholar-exam`), hand off the verified inventory using that skill's workflow.
 5. **Handle access & incomplete sets honestly**:
    - If fetching requires interactive sign-in or human verification, explain the required user action in plain language, wait for the user to finish, and resume the same workflow — never bypass access controls or solve challenges automatically.
    - Never silently drop `partial` or `failed` items; surface missing PDFs, unextracted figures, and unreadable pages clearly before downstream synthesis.

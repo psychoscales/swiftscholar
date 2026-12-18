@@ -40,6 +40,9 @@ SHARED_SYNC_MAP: dict[str, list[str]] = {
         "fidelity-guardrails.md",
         "table-html.md",
     ],
+    "swiftscholar-exam": [
+        "fidelity-guardrails.md",
+    ],
 }
 
 FORBIDDEN_CLI_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -51,6 +54,7 @@ FORBIDDEN_CLI_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("VOWBOOK_INTERACTIVE env", re.compile(r"\bVOWBOOK_INTERACTIVE\b")),
     ("hardcoded paper-fetch subcommand", re.compile(r"\bpaper-fetch\s+sources\b")),
     ("hardcoded vowbook-rss subcommand", re.compile(r"\bvowbook-rss\s+(?:feed|fetch|unread|mark-read)\b")),
+    ("hardcoded vowbook-practice subcommand", re.compile(r"\bvowbook-practice\s+(?:set|run|history)\b")),
     ("hardcoded zotero flag", re.compile(r"\bzotero\s+--")),
 ]
 

@@ -1,6 +1,6 @@
 ---
 name: swiftscholar-read
-description: Deep-read academic papers into structured Markdown notes, quick-skim triage briefs, topic-folder archives, or on-demand section/bilingual/formula verifications. Use when the user asks for 精读, 深度解析, 逐节拆解, 速览初筛, 按课题目录归档精读, or 核对某节原文/双语/公式/表格 (deep read, paper breakdown, quick brief, local topic archive, targeted section verification). Do NOT use for Zotero library writes (use swiftscholar-zotero), cross-paper synthesis/comparison matrices (use swiftscholar-compare), or feed screening/Paper Daily (use swiftscholar-digest).
+description: Deep-read academic papers into structured Markdown notes, quick-skim triage briefs, topic-folder archives, or on-demand section/bilingual/formula verifications. Use when the user asks for 精读, 深度解析, 逐节拆解, 速览初筛, 按课题目录归档精读, or 核对某节原文/双语/公式/表格 (deep read, paper breakdown, quick brief, local topic archive, targeted section verification). Do NOT use for Zotero library writes (use swiftscholar-zotero), cross-paper synthesis/comparison matrices (use swiftscholar-compare), feed screening/Paper Daily (use swiftscholar-digest), or course exam revision plans / practice & mock exam authoring (use swiftscholar-exam).
 license: MIT
 ---
 

@@ -34,6 +34,7 @@ npx skills add psychoscales/swiftscholar --skill swiftscholar-zotero
 npx skills add psychoscales/swiftscholar --skill swiftscholar-compare
 npx skills add psychoscales/swiftscholar --skill swiftscholar-digest
 npx skills add psychoscales/swiftscholar --skill swiftscholar-migrate
+npx skills add psychoscales/swiftscholar --skill swiftscholar-exam
 ```
 
 ## Companion CLIs & Quick Install
@@ -56,7 +57,7 @@ Or try a one-shot run via `npx`: `npx --yes @psychoscales/vowbook-paper-fetch --
 | --- | --- | --- | --- |
 | **`paper-fetch`**<br>*(Paper Fetch / 论文获取)* | Downloads local PDFs and native embedded figures from **226+ academic sources** (arXiv, Nature, IEEE Xplore, ScienceDirect, PubMed, ACM DL, Springer, CNKI, etc.) via URL/DOI, with reusable browser login sessions for gated papers | `npm install -g @psychoscales/vowbook-paper-fetch` | [Product](https://www.psychoscales.com/en/cli/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
 | **`vowbook-rss`**<br>*(Paper Feed / 论文订阅)* | Subscribes to journals and preprint feeds (arXiv, Nature, etc.) and pulls only newly published unread entries for agent screening | Included in [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) | [Product](https://www.psychoscales.com/en/cli/vowbook-rss) |
-| **`vowbook-practice`**<br>*(Practice / 练习)* | Turns lecture notes or reading takeaways into interactive browser multiple-choice quizzes with local answer history *(companion study CLI, not required by the 6 reading skills)* | Part of the [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) CLI ecosystem | [Product](https://www.psychoscales.com/en/cli/vowbook-practice) |
+| **`vowbook-practice`**<br>*(Practice / 练习)* | Turns lecture notes or reading takeaways into interactive browser multiple-choice quizzes with local answer history *(optional companion CLI for `swiftscholar-exam`, not required by the 6 literature skills)* | Part of the [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) CLI ecosystem | [Product](https://www.psychoscales.com/en/cli/vowbook-practice) |
 
 Explore the full catalog at [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) and [All Psychoscales CLIs](https://www.psychoscales.com/en/cli).
 
@@ -72,6 +73,7 @@ Explore the full catalog at [SwiftScholar](https://www.psychoscales.com/en/swift
 | [`swiftscholar-compare`](./skills/swiftscholar-compare/SKILL.md) | Multi-paper comparison & group meetings | `paper-fetch` *(for URLs/DOIs)*, optional Zotero CLI/MCP | 2-stage per-paper parallel extraction → parent synthesis (`compare-matrix`, Related Work, `group-meeting` brief) with apples-to-apples caveats |
 | [`swiftscholar-digest`](./skills/swiftscholar-digest/SKILL.md) | Topic tracking & Paper Daily | `vowbook-rss` *(recommended feed)* + `paper-fetch` *(Top-K only)* | Filter-before-fetch 2-stage pipeline: rank metadata/abstracts first, fetch & read only Top K picks into a daily/weekly digest |
 | [`swiftscholar-migrate`](./skills/swiftscholar-migrate/SKILL.md) | Web export → CLI + Skill transition | Core needs none; optional `paper-fetch`, `vowbook-rss`, Zotero CLI/MCP | Fast inventory of `aipaper-export-*.zip`, zero-re-read migration to local topic library and/or Zotero, and activation of recovery/compare/digest workflows |
+| [`swiftscholar-exam`](./skills/swiftscholar-exam/SKILL.md) | Three-round exam prep & test authoring | Optional `vowbook-practice`, `paper-fetch`, `typst` | Stage 0 audit + Round 1 (linear sweep) / Round 2 (thematic linking) / Round 3 (question-type sprint), anti-strawman MCQs, formal mocks, Typst/PDF binders & 3-gate QA |
 
 ## Quick Start Examples
 
@@ -87,6 +89,8 @@ Explore the full catalog at [SwiftScholar](https://www.psychoscales.com/en/swift
   > Screen today's candidate papers on LLM reasoning, pick the Top 3, and only fetch/read those into today's Paper Daily.
 - **Migrate Web export (`swiftscholar-migrate`)**:
   > Inventory my unpacked `aipaper-export` directory and migrate it cleanly into my local topic library and Zotero without re-running existing analyses.
+- **Course exam prep & mock papers (`swiftscholar-exam`)**:
+  > Build a Round 1 (linear sweep with inline checks) → Round 2 (thematic cross-links) → Round 3 (question-type sprint) exam prep kit from these course slides and past quizzes, with anti-strawman MCQs and closed-book mock papers.
 
 ## Repository Structure
 
@@ -105,7 +109,8 @@ swiftscholar/
     ├── swiftscholar-zotero/     # Bidirectional Zotero flow + HTML template + serial write rules
     ├── swiftscholar-compare/    # 2-stage extract → compare matrix / group-meeting synthesis
     ├── swiftscholar-digest/     # 2-stage abstract screening → selective Top-K digest
-    └── swiftscholar-migrate/    # Web export archive inventory & lossless local/Zotero migration
+    ├── swiftscholar-migrate/    # Web export archive inventory & lossless local/Zotero migration
+    └── swiftscholar-exam/       # 3-round course exam prep, anti-strawman MCQs & 3-gate QA
 ```
 
 Maintenance check:
