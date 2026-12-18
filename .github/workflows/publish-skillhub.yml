@@ -1,0 +1,150 @@
+name: Publish to SkillHub
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: SemVer override (defaults to skillhub.json version)
+        required: false
+        type: string
+      skills:
+        description: Comma-separated skill names to publish (empty = all)
+        required: false
+        type: string
+      changelog:
+        description: Release changelog message
+        required: false
+        type: string
+      dry_run:
+        description: Run SkillHub CLI dry-run validation without uploading
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-skillhub
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Stage and publish skills to SkillHub
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run suite validator
+        run: python3 scripts/sync-and-validate.py --check
+
+      - name: Resolve release parameters
+        id: params
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_SKILLS: ${{ inputs.skills }}
+          INPUT_CHANGELOG: ${{ inputs.changelog }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import uuid
+          from pathlib import Path
+
+          manifest = json.loads(Path("skillhub.json").read_text(encoding="utf-8"))
+          manifest_version = str(manifest["version"]).strip()
+
+          event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+          ref_name = os.environ.get("GITHUB_REF_NAME", "")
+          input_version = os.environ.get("INPUT_VERSION", "").strip()
+          input_skills = os.environ.get("INPUT_SKILLS", "").strip()
+          input_changelog = os.environ.get("INPUT_CHANGELOG", "").strip()
+          input_dry_run = os.environ.get("INPUT_DRY_RUN", "").strip().lower()
+
+          if event_name == "push":
+              tag_version = ref_name[1:] if ref_name.startswith("v") else ref_name
+              if tag_version != manifest_version:
+                  print(
+                      f"::error::Tag {ref_name} does not match skillhub.json version v{manifest_version}"
+                  )
+                  raise SystemExit(1)
+              version = manifest_version
+              skills = ""
+              changelog = f"Release {ref_name} from psychoscales/swiftscholar"
+              dry_run = "false"
+          else:
+              version = input_version or manifest_version
+              skills = input_skills
+              changelog = input_changelog or f"Release v{version} from psychoscales/swiftscholar"
+              dry_run = "true" if input_dry_run == "true" else "false"
+
+          out_path = Path(os.environ["GITHUB_OUTPUT"])
+          delimiter = f"EOF_{uuid.uuid4().hex}"
+          lines = [
+              f"VERSION={version.replace(chr(10), ' ').strip()}",
+              f"SKILLS={skills.replace(chr(10), ' ').strip()}",
+              f"DRY_RUN={dry_run}",
+              f"CHANGELOG<<{delimiter}",
+              changelog,
+              delimiter,
+          ]
+          with out_path.open("a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Verify SKILLHUB_TOKEN secret
+        if: steps.params.outputs.DRY_RUN != 'true'
+        env:
+          SKILLHUB_TOKEN: ${{ secrets.SKILLHUB_TOKEN }}
+        run: |
+          if [ -z "$SKILLHUB_TOKEN" ]; then
+            echo "::error::Missing SKILLHUB_TOKEN secret. Add it in GitHub repository Settings -> Secrets and variables -> Actions -> SKILLHUB_TOKEN."
+            exit 1
+          fi
+          case "$SKILLHUB_TOKEN" in
+            skh_*) ;;
+            *)
+              echo "::error::SKILLHUB_TOKEN must start with 'skh_' (personal SkillHub community API token)."
+              exit 1
+              ;;
+          esac
+
+      - name: Install SkillHub CLI
+        run: |
+          curl -fsSL https://skillhub.cn/install/install.sh | bash -s -- --cli-only --no-skills --no-self-upgrade
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Publish skills to SkillHub
+        env:
+          SKILLHUB_TOKEN: ${{ secrets.SKILLHUB_TOKEN }}
+          VERSION: ${{ steps.params.outputs.VERSION }}
+          SKILLS: ${{ steps.params.outputs.SKILLS }}
+          CHANGELOG: ${{ steps.params.outputs.CHANGELOG }}
+          DRY_RUN: ${{ steps.params.outputs.DRY_RUN }}
+        run: |
+          args=(
+            scripts/publish-skillhub.py
+            --require-cli
+            --skip-validate
+            --version "$VERSION"
+            --changelog "$CHANGELOG"
+            --summary-file "$GITHUB_STEP_SUMMARY"
+          )
+          if [ -n "$SKILLS" ]; then
+            args+=(--skills "$SKILLS")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 "${args[@]}"

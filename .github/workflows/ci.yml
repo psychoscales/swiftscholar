@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate skills and SkillHub staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run suite validator
+        run: python3 scripts/sync-and-validate.py --check
+
+      - name: Install SkillHub CLI
+        run: |
+          curl -fsSL https://skillhub.cn/install/install.sh | bash -s -- --cli-only --no-skills --no-self-upgrade
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Dry-run SkillHub staging and metadata check
+        run: python3 scripts/publish-skillhub.py --dry-run --require-cli --skip-validate

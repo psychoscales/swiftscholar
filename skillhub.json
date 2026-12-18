@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "host": "https://api.skillhub.cn",
+  "homepage": "https://www.psychoscales.com/zh/swiftscholar",
+  "skills": {
+    "swiftscholar": {
+      "slug": "swiftscholar",
+      "displayName": "文枢学术 SwiftScholar（论文工作流总编排）",
+      "summary": "文枢学术论文科研工作流总编排 Hub：支持单篇/批量论文备料（226+ 学术来源 PDF 与原文插图）、登录墙中断恢复、Subagent 批量协调与多场景路由。",
+      "tags": [
+        "academic",
+        "research",
+        "papers",
+        "swiftscholar",
+        "paper-fetch"
+      ]
+    },
+    "swiftscholar-read": {
+      "slug": "swiftscholar-read",
+      "displayName": "文枢学术 SwiftScholar Read（论文深度精读）",
+      "summary": "单篇与批量学术论文精读 Skill：支持七章深度精读、一页纸速览卡、按课题目录归档 Markdown 笔记，以及按需局部原文/双语/公式/表格核对。",
+      "tags": [
+        "academic",
+        "paper-reading",
+        "research",
+        "markdown",
+        "swiftscholar"
+      ]
+    },
+    "swiftscholar-zotero": {
+      "slug": "swiftscholar-zotero",
+      "displayName": "文枢学术 SwiftScholar Zotero（双向 Zotero 精读流）",
+      "summary": "双向 Zotero 学术精读工作流：支持新文献入库并挂载窄栏速览 HTML 精读子笔记，以及扫描存量 Zotero 集合自动补齐未精读条目；主代理串行单写保障数据安全。",
+      "tags": [
+        "zotero",
+        "academic",
+        "paper-reading",
+        "research",
+        "swiftscholar"
+      ]
+    },
+    "swiftscholar-compare": {
+      "slug": "swiftscholar-compare",
+      "displayName": "文枢学术 SwiftScholar Compare（多篇横向对比与组会综述）",
+      "summary": "多篇学术论文两阶段横向对比 Skill：先并行隔离抽取单篇证据，再由主代理综合输出方法/实验对比矩阵、Related Work 草稿与组会汇报大纲。",
+      "tags": [
+        "literature-review",
+        "academic",
+        "comparison",
+        "research",
+        "swiftscholar"
+      ]
+    },
+    "swiftscholar-digest": {
+      "slug": "swiftscholar-digest",
+      "displayName": "文枢学术 SwiftScholar Digest（论文追新与科研日报）",
+      "summary": "先筛后拉两阶段论文追新 Skill：结合 vowbook-rss 与 paper-fetch，先按标题与摘要打分初筛，再仅对 Top K 论文全文拉取并生成 Paper Daily / 科研周报。",
+      "tags": [
+        "arxiv",
+        "paper-daily",
+        "rss",
+        "research",
+        "swiftscholar"
+      ]
+    },
+    "swiftscholar-migrate": {
+      "slug": "swiftscholar-migrate",
+      "displayName": "文枢学术 SwiftScholar Migrate（导出包无损迁移）",
+      "summary": "文枢学术网页版导出包（aipaper-export-*.zip）无损迁移 Skill：秒级盘点历史精读资产，零重跑迁入本地 Markdown/Obsidian 课题库或 Zotero 并激活新工作流。",
+      "tags": [
+        "migration",
+        "zotero",
+        "obsidian",
+        "academic",
+        "swiftscholar"
+      ]
+    },
+    "swiftscholar-exam": {
+      "slug": "swiftscholar-exam",
+      "displayName": "文枢学术 SwiftScholar Exam（三轮课程复习与考卷级出题）",
+      "summary": "三轮课程备考与考卷级出题 Skill：覆盖一轮地毯扫盲、二轮专题串联、三轮题型冲刺、去稻草人 MCQ/SAQ/全真 Mock、Typst/PDF 合订本与三关自动化 QA。",
+      "tags": [
+        "exam-prep",
+        "education",
+        "study",
+        "quiz",
+        "swiftscholar"
+      ]
+    }
+  }
+}
