@@ -25,11 +25,19 @@ Identify the user's core intent first and route accordingly:
 ## Required CLIs & Install
 
 - **`paper-fetch`** (*Required for remote URLs/DOIs; optional for local PDFs*) — SwiftScholar Paper Fetch CLI: downloads local PDFs and native embedded figures from 226+ academic sources (arXiv, Nature, IEEE Xplore, ScienceDirect, PubMed, ACM DL, Springer, CNKI, etc.) with reusable browser login sessions.
-  - Install: `npm install -g @psychoscales/vowbook-paper-fetch` (or one-shot `npx --yes @psychoscales/vowbook-paper-fetch --help`; if a regional mirror returns 404, add `--registry=https://registry.npmjs.org`)
+  - Install: `npm install -g @psychoscales/vowbook-paper-fetch` (or one-shot `npx --yes @psychoscales/vowbook-paper-fetch@latest --help`; if a regional mirror returns 404, add `--registry=https://registry.npmjs.org`)
   - Links: [Product](https://www.psychoscales.com/en/cli/paper-fetch) | [中文](https://www.psychoscales.com/zh/cli/paper-fetch) | [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) | [SwiftScholar](https://www.psychoscales.com/en/swiftscholar)
-- **`vowbook-rss`** (*Optional; used with `swiftscholar-digest` & `swiftscholar-migrate`*) — SwiftScholar Paper Feed CLI: follows journals and preprints and pulls only newly published unread papers. Included in [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) ([Product](https://www.psychoscales.com/en/cli/vowbook-rss) | [中文](https://www.psychoscales.com/zh/cli/vowbook-rss)).
-- **`vowbook-practice`** (*Optional; used with `swiftscholar-exam` for interactive browser MCQ drills*) — SwiftScholar Practice CLI: imports study question sets into browser quizzes with saved attempt history ([Product](https://www.psychoscales.com/en/cli/vowbook-practice) | [中文](https://www.psychoscales.com/zh/cli/vowbook-practice)).
-- **Runtime check & `--help` rule**: Before invoking any CLI, verify availability (e.g., `command -v paper-fetch`). If missing, show the user the install command and product link above. Once installed, inspect `<cli> --help` at runtime before calling; never assume flags, subcommands, env vars, or JSON schemas. Reuse local PDFs/prepared folders directly without re-fetching.
+- **`vowbook-rss`** (*Optional; used with `swiftscholar-digest` & `swiftscholar-migrate`*) — SwiftScholar Paper Feed CLI: follows journals and preprints and pulls only newly published unread papers.
+  - Install: `npm install -g @psychoscales/vowbook-rss` (or one-shot `npx --yes @psychoscales/vowbook-rss@latest --help`; if a regional mirror returns 404, add `--registry=https://registry.npmjs.org`)
+  - Links: [Product](https://www.psychoscales.com/en/cli/vowbook-rss) | [中文](https://www.psychoscales.com/zh/cli/vowbook-rss) | [npm](https://www.npmjs.com/package/@psychoscales/vowbook-rss) | [SwiftScholar](https://www.psychoscales.com/en/swiftscholar)
+- **`vowbook-practice`** (*Optional; used with `swiftscholar-exam` for interactive browser MCQ drills*) — SwiftScholar Practice CLI: imports study question sets into browser quizzes with saved attempt history.
+  - Install: `npm install -g @psychoscales/vowbook-practice` (or one-shot `npx --yes @psychoscales/vowbook-practice@latest --help`; if a regional mirror returns 404, add `--registry=https://registry.npmjs.org`)
+  - Links: [Product](https://www.psychoscales.com/en/cli/vowbook-practice) | [中文](https://www.psychoscales.com/zh/cli/vowbook-practice) | [npm](https://www.npmjs.com/package/@psychoscales/vowbook-practice)
+- **Runtime check, install & updates**:
+  1. Check `command -v <cli>` before calling (reuse local PDFs/prepared folders directly without installing `paper-fetch` unnecessarily).
+  2. If a CLI needed for the current task is missing, install it directly with `npm install -g @psychoscales/vowbook-...` (if a regional mirror returns 404, retry with `--registry=https://registry.npmjs.org`; if global install fails due to permissions, fall back to `npx --yes @psychoscales/vowbook-...@latest`). Only pause to show manual install commands and product links if Node/npm is unavailable or installation fails.
+  3. Once available, inspect `<cli> --help` at runtime before calling; never hardcode flags, subcommands, env vars, or JSON schemas.
+  4. If `stderr` emits a `VOWBOOK_INTERACTION` `update_available` notice, finish the current task first, then run its update command (`npm i -g <pkg>@latest`) or surface it to the user afterward instead of interrupting mid-run.
 
 ## Core Workflow
 

@@ -39,25 +39,29 @@ npx skills add psychoscales/swiftscholar --skill swiftscholar-exam
 
 ## 配套 CLI 工具与快速安装
 
-安装 **`paper-fetch`**（已发布至 npm），让你的 Agent 直接从论文链接或 DOI 拉取本地 PDF 与原文插图：
+通过 npm 安装文枢学术 CLI 工具（`optionalDependencies` 会按系统与架构自动安装 macOS / Linux / Windows 的 `arm64` 与 `x64` 二进制）：
 
 ```bash
 npm install -g @psychoscales/vowbook-paper-fetch
+npm install -g @psychoscales/vowbook-rss
+npm install -g @psychoscales/vowbook-practice
 # 若国内镜像源（如 npmmirror）暂未同步返回 404，可指定官方源安装：
 # npm install -g @psychoscales/vowbook-paper-fetch --registry=https://registry.npmjs.org
 # 验证安装并查看可用命令与参数：
 paper-fetch --help
 ```
 
-也可以通过 `npx` 临时体验：`npx --yes @psychoscales/vowbook-paper-fetch --help`（镜像源 404 时同样加 `--registry=https://registry.npmjs.org`）。
+也可以通过 `npx` 临时体验，建议加上 `@latest` 避免命中旧缓存：`npx --yes @psychoscales/vowbook-paper-fetch@latest --help`（镜像源 404 时同样加 `--registry=https://registry.npmjs.org`）。
+
+已安装的 CLI 每天会检查一次 npm 新版本，发现新版时通过 `stderr` 的 `VOWBOOK_INTERACTION` `update_available` 提示用户手动升级，不会在运行途中静默自升级。
 
 ### 文枢学术 CLI 家族
 
 | CLI | 核心能力简介 | 安装 / 获取方式 | 产品主页与文档 |
 | --- | --- | --- | --- |
 | **`paper-fetch`**<br>*（论文获取）* | 给它论文链接或 DOI，从 **226+ 学术来源**（arXiv、Nature、IEEE Xplore、ScienceDirect、PubMed、ACM DL、Springer、CNKI 等）下载本地 PDF 与原文插图；遇到登录或验证墙时打开本地浏览器等你登录一次并长期复用会话 | `npm install -g @psychoscales/vowbook-paper-fetch` | [产品页](https://www.psychoscales.com/zh/cli/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
-| **`vowbook-rss`**<br>*（论文订阅）* | 订阅期刊与预印本（arXiv、Nature 等），每次只拉取新发表的未读论文条目交给 Agent 初筛，控制全文下载成本 | 包含在[文枢学术 SwiftScholar](https://www.psychoscales.com/zh/swiftscholar)中 | [产品页](https://www.psychoscales.com/zh/cli/vowbook-rss) |
-| **`vowbook-practice`**<br>*（练习）* | 根据讲义或精读笔记自动出题，在本地浏览器打开交互式选择题练习并保留答题历史*（搭配 `swiftscholar-exam` 使用，其余 6 个文献 Skill 不强制依赖）* | 属于[文枢学术 SwiftScholar](https://www.psychoscales.com/zh/swiftscholar) CLI 生态 | [产品页](https://www.psychoscales.com/zh/cli/vowbook-practice) |
+| **`vowbook-rss`**<br>*（论文订阅）* | 订阅期刊与预印本（arXiv、Nature 等），每次只拉取新发表的未读论文条目交给 Agent 初筛，控制全文下载成本 | `npm install -g @psychoscales/vowbook-rss` | [产品页](https://www.psychoscales.com/zh/cli/vowbook-rss) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-rss) |
+| **`vowbook-practice`**<br>*（练习）* | 根据讲义或精读笔记自动出题，在本地浏览器打开交互式选择题练习并保留答题历史*（搭配 `swiftscholar-exam` 使用，其余 6 个文献 Skill 不强制依赖）* | `npm install -g @psychoscales/vowbook-practice` | [产品页](https://www.psychoscales.com/zh/cli/vowbook-practice) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-practice) |
 
 更多说明请访问[文枢学术 SwiftScholar 官网](https://www.psychoscales.com/zh/swiftscholar)与[全部 CLI 产品](https://www.psychoscales.com/zh/cli)。
 
@@ -123,4 +127,4 @@ python3 scripts/sync-and-validate.py --sync
 
 本仓库中的 Agent Skills 与文档采用 [MIT License](./LICENSE) 开源。
 
-底层各独立 CLI 工具（如 `@psychoscales/vowbook-paper-fetch`、`vowbook-rss`、`vowbook-practice`）由[文枢学术 SwiftScholar / 心尺科技](https://www.psychoscales.com/zh/swiftscholar)按各自软件包许可证单独分发与维护。
+底层各独立 CLI 工具（如 `@psychoscales/vowbook-paper-fetch`、`@psychoscales/vowbook-rss`、`@psychoscales/vowbook-practice`）由[文枢学术 SwiftScholar / 心尺科技](https://www.psychoscales.com/zh/swiftscholar)按各自软件包许可证单独分发与维护。

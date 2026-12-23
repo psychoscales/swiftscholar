@@ -39,25 +39,29 @@ npx skills add psychoscales/swiftscholar --skill swiftscholar-exam
 
 ## Companion CLIs & Quick Install
 
-Install **`paper-fetch`** (available on npm) so your agent can fetch local PDFs and native embedded figures from academic links/DOIs:
+Install the SwiftScholar CLIs from npm (`optionalDependencies` automatically pull the matching binary for macOS, Linux, and Windows on `arm64` & `x64`):
 
 ```bash
 npm install -g @psychoscales/vowbook-paper-fetch
+npm install -g @psychoscales/vowbook-rss
+npm install -g @psychoscales/vowbook-practice
 # If a regional mirror (e.g. npmmirror) returns 404, install from the official registry:
 # npm install -g @psychoscales/vowbook-paper-fetch --registry=https://registry.npmjs.org
 # Verify installation and inspect available commands/options:
 paper-fetch --help
 ```
 
-Or try a one-shot run via `npx`: `npx --yes @psychoscales/vowbook-paper-fetch --help` (add `--registry=https://registry.npmjs.org` if your mirror hasn't synced yet).
+Or try a one-shot run via `npx` with `@latest` so caches do not stay pinned to an older release: `npx --yes @psychoscales/vowbook-paper-fetch@latest --help` (add `--registry=https://registry.npmjs.org` if your mirror hasn't synced yet).
+
+Installed CLIs check npm once per day for newer releases and emit a `VOWBOOK_INTERACTION` `update_available` notice on `stderr` rather than silently auto-upgrading mid-run.
 
 ### SwiftScholar CLI Family
 
 | CLI | Purpose | Distribution / Install | Product & Docs |
 | --- | --- | --- | --- |
 | **`paper-fetch`**<br>*(Paper Fetch / 论文获取)* | Downloads local PDFs and native embedded figures from **226+ academic sources** (arXiv, Nature, IEEE Xplore, ScienceDirect, PubMed, ACM DL, Springer, CNKI, etc.) via URL/DOI, with reusable browser login sessions for gated papers | `npm install -g @psychoscales/vowbook-paper-fetch` | [Product](https://www.psychoscales.com/en/cli/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
-| **`vowbook-rss`**<br>*(Paper Feed / 论文订阅)* | Subscribes to journals and preprint feeds (arXiv, Nature, etc.) and pulls only newly published unread entries for agent screening | Included in [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) | [Product](https://www.psychoscales.com/en/cli/vowbook-rss) |
-| **`vowbook-practice`**<br>*(Practice / 练习)* | Turns lecture notes or reading takeaways into interactive browser multiple-choice quizzes with local answer history *(optional companion CLI for `swiftscholar-exam`, not required by the 6 literature skills)* | Part of the [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) CLI ecosystem | [Product](https://www.psychoscales.com/en/cli/vowbook-practice) |
+| **`vowbook-rss`**<br>*(Paper Feed / 论文订阅)* | Subscribes to journals and preprint feeds (arXiv, Nature, etc.) and pulls only newly published unread entries for agent screening | `npm install -g @psychoscales/vowbook-rss` | [Product](https://www.psychoscales.com/en/cli/vowbook-rss) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-rss) |
+| **`vowbook-practice`**<br>*(Practice / 练习)* | Turns lecture notes or reading takeaways into interactive browser multiple-choice quizzes with local answer history *(optional companion CLI for `swiftscholar-exam`, not required by the 6 literature skills)* | `npm install -g @psychoscales/vowbook-practice` | [Product](https://www.psychoscales.com/en/cli/vowbook-practice) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-practice) |
 
 Explore the full catalog at [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) and [All Psychoscales CLIs](https://www.psychoscales.com/en/cli).
 
@@ -123,4 +127,4 @@ python3 scripts/sync-and-validate.py --sync
 
 The Agent Skills and documentation in this repository are licensed under the [MIT License](./LICENSE).
 
-Any underlying CLI binaries (such as `@psychoscales/vowbook-paper-fetch`, `vowbook-rss`, and `vowbook-practice`) are maintained and licensed separately by [SwiftScholar / Psychoscales](https://www.psychoscales.com/en/swiftscholar).
+Any underlying CLI binaries (such as `@psychoscales/vowbook-paper-fetch`, `@psychoscales/vowbook-rss`, and `@psychoscales/vowbook-practice`) are maintained and licensed separately by [SwiftScholar / Psychoscales](https://www.psychoscales.com/en/swiftscholar).

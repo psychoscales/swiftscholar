@@ -34,7 +34,7 @@ Best for multi-day structured revision across Rounds 1–3 with crisp math typog
 
 ### Mode B — Interactive Browser Practice (`vowbook-practice`)
 Best when the user wants rapid interactive MCQ drilling in the browser with saved local attempt history:
-1. Check CLI availability first (`command -v vowbook-practice`). If missing, point the user to [Practice CLI](https://www.psychoscales.com/en/cli/vowbook-practice) / [中文介绍](https://www.psychoscales.com/zh/cli/vowbook-practice) and [SwiftScholar](https://www.psychoscales.com/en/swiftscholar).
+1. Check CLI availability first (`command -v vowbook-practice`). If missing, install directly with `npm install -g @psychoscales/vowbook-practice` *(retrying with `--registry=https://registry.npmjs.org` on 404, or falling back to `npx --yes @psychoscales/vowbook-practice@latest` on permission errors)*; only pause to show the install command alongside [Practice CLI](https://www.psychoscales.com/en/cli/vowbook-practice) / [中文介绍](https://www.psychoscales.com/zh/cli/vowbook-practice), [npm](https://www.npmjs.com/package/@psychoscales/vowbook-practice), and [SwiftScholar](https://www.psychoscales.com/en/swiftscholar) if Node/npm is unavailable or installation fails.
 2. Inspect `vowbook-practice --help` at runtime to discover current subcommands, arguments, and JSON schema — **never hardcode CLI flags, subcommands, or schemas**.
 3. Apply all [Anti-Strawman MCQ Standards](question-authoring-standards.md#3-anti-strawman-mcq-engineering) (`<= 32%` global longest-is-correct rate, single-confusion distractors, per-option diagnostics) to the generated question sets before importing them for interactive practice.
 
