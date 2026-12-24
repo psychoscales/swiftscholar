@@ -12,7 +12,7 @@
         "research",
         "papers",
         "swiftscholar",
-        "paper-fetch"
+        "vowbook-paper-fetch"
       ]
     },
     "swiftscholar-read": {
@@ -54,7 +54,7 @@
     "swiftscholar-digest": {
       "slug": "swiftscholar-digest",
       "displayName": "文枢学术 SwiftScholar Digest（论文追新与科研日报）",
-      "summary": "先筛后拉两阶段论文追新 Skill：结合 vowbook-rss 与 paper-fetch，先按标题与摘要打分初筛，再仅对 Top K 论文全文拉取并生成 Paper Daily / 科研周报。",
+      "summary": "先筛后拉两阶段论文追新 Skill：结合 vowbook-rss 与 vowbook-paper-fetch，先按标题与摘要打分初筛，再仅对 Top K 论文全文拉取并生成 Paper Daily / 科研周报。",
       "tags": [
         "arxiv",
         "paper-daily",

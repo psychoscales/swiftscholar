@@ -52,7 +52,7 @@ FORBIDDEN_CLI_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("--browser flag", re.compile(r"(?<!\w)--browser\b")),
     ("VOWBOOK_STATE_DIR env", re.compile(r"\bVOWBOOK_STATE_DIR\b")),
     ("VOWBOOK_INTERACTIVE env", re.compile(r"\bVOWBOOK_INTERACTIVE\b")),
-    ("hardcoded paper-fetch subcommand", re.compile(r"\bpaper-fetch\s+sources\b")),
+    ("hardcoded vowbook-paper-fetch subcommand", re.compile(r"\b(?:vowbook-)?paper-fetch\s+sources\b")),
     ("hardcoded vowbook-rss subcommand", re.compile(r"\bvowbook-rss\s+(?:feed|fetch|unread|mark-read)\b")),
     ("hardcoded vowbook-practice subcommand", re.compile(r"\bvowbook-practice\s+(?:set|run|history)\b")),
     ("hardcoded zotero flag", re.compile(r"\bzotero\s+--")),

@@ -2,7 +2,7 @@
 
 # SwiftScholar（文枢学术）Agent Skills
 
-心尺科技（[Psychoscales](https://www.psychoscales.com/zh)）旗下 **[文枢学术（SwiftScholar）](https://www.psychoscales.com/zh/swiftscholar)** 系列科研工作流的官方 Agent Skills 套件（查看[全部 CLI 产品](https://www.psychoscales.com/zh/cli)）。
+心尺科技（[Psychoscales](https://www.psychoscales.com/zh)）旗下 **[文枢学术（SwiftScholar）](https://www.psychoscales.com/zh/swiftscholar)** 系列科研工作流的官方 Agent Skills 套件（查看 [Vowbook 工具集](https://www.psychoscales.com/zh/vowbook)）。
 
 面向 Claude Code、Codex、Cursor、OpenClaw 及其他兼容 [Agent Skills](https://agentskills.io) 规范的宿主环境，围绕高频科研与备考场景拆分出 **7 个自包含 Skill**，搭配文枢学术配套 CLI 工具，采用**三层渐进式披露**并原生支持**批量 Subagent 并行编排**。
 
@@ -48,7 +48,7 @@ npm install -g @psychoscales/vowbook-practice
 # 若国内镜像源（如 npmmirror）暂未同步返回 404，可指定官方源安装：
 # npm install -g @psychoscales/vowbook-paper-fetch --registry=https://registry.npmjs.org
 # 验证安装并查看可用命令与参数：
-paper-fetch --help
+vowbook-paper-fetch --help
 ```
 
 也可以通过 `npx` 临时体验，建议加上 `@latest` 避免命中旧缓存：`npx --yes @psychoscales/vowbook-paper-fetch@latest --help`（镜像源 404 时同样加 `--registry=https://registry.npmjs.org`）。
@@ -59,11 +59,11 @@ paper-fetch --help
 
 | CLI | 核心能力简介 | 安装 / 获取方式 | 产品主页与文档 |
 | --- | --- | --- | --- |
-| **`paper-fetch`**<br>*（论文获取）* | 给它论文链接或 DOI，从 **226+ 学术来源**（arXiv、Nature、IEEE Xplore、ScienceDirect、PubMed、ACM DL、Springer、CNKI 等）下载本地 PDF 与原文插图；遇到登录或验证墙时打开本地浏览器等你登录一次并长期复用会话 | `npm install -g @psychoscales/vowbook-paper-fetch` | [产品页](https://www.psychoscales.com/zh/cli/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
-| **`vowbook-rss`**<br>*（论文订阅）* | 订阅期刊与预印本（arXiv、Nature 等），每次只拉取新发表的未读论文条目交给 Agent 初筛，控制全文下载成本 | `npm install -g @psychoscales/vowbook-rss` | [产品页](https://www.psychoscales.com/zh/cli/vowbook-rss) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-rss) |
-| **`vowbook-practice`**<br>*（练习）* | 根据讲义或精读笔记自动出题，在本地浏览器打开交互式选择题练习并保留答题历史*（搭配 `swiftscholar-exam` 使用，其余 6 个文献 Skill 不强制依赖）* | `npm install -g @psychoscales/vowbook-practice` | [产品页](https://www.psychoscales.com/zh/cli/vowbook-practice) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-practice) |
+| **`vowbook-paper-fetch`**<br>*（论文获取）* | 给它论文链接或 DOI，从 **226+ 学术来源**（arXiv、Nature、IEEE Xplore、ScienceDirect、PubMed、ACM DL、Springer、CNKI 等）下载本地 PDF 与原文插图；遇到登录或验证墙时打开本地浏览器等你登录一次并长期复用会话 | `npm install -g @psychoscales/vowbook-paper-fetch` | [产品页](https://www.psychoscales.com/zh/vowbook/paper-fetch) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-paper-fetch) |
+| **`vowbook-rss`**<br>*（论文订阅）* | 订阅期刊与预印本（arXiv、Nature 等），每次只拉取新发表的未读论文条目交给 Agent 初筛，控制全文下载成本 | `npm install -g @psychoscales/vowbook-rss` | [产品页](https://www.psychoscales.com/zh/vowbook/rss) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-rss) |
+| **`vowbook-practice`**<br>*（练习）* | 根据讲义或精读笔记自动出题，在本地浏览器打开交互式选择题练习并保留答题历史*（搭配 `swiftscholar-exam` 使用，其余 6 个文献 Skill 不强制依赖）* | `npm install -g @psychoscales/vowbook-practice` | [产品页](https://www.psychoscales.com/zh/vowbook/practice) · [npm](https://www.npmjs.com/package/@psychoscales/vowbook-practice) |
 
-更多说明请访问[文枢学术 SwiftScholar 官网](https://www.psychoscales.com/zh/swiftscholar)与[全部 CLI 产品](https://www.psychoscales.com/zh/cli)。
+更多说明请访问[文枢学术 SwiftScholar 官网](https://www.psychoscales.com/zh/swiftscholar)与 [Vowbook 工具集](https://www.psychoscales.com/zh/vowbook)。
 
 > **第三方搭配工具（Zotero）**：`swiftscholar-zotero`、`swiftscholar-compare` 与 `swiftscholar-migrate` 可搭配你本地已安装的任意 **Zotero CLI 或 MCP Server** 使用（运行时通过 `--help` 或工具 Schema 自动识别）。Zotero 为其所有者的商标，与心尺科技无关联。
 
@@ -71,13 +71,13 @@ paper-fetch --help
 
 | Skill | 核心场景定位 | 配套 CLI | 关键能力与模板 |
 | --- | --- | --- | --- |
-| [`swiftscholar`](./skills/swiftscholar/SKILL.md) | 总编排 Hub 与批量备料 | `paper-fetch`*（远程链接/DOI 必需）*，可选 `vowbook-rss` | 场景路由表、单篇/批量备料与可读性预检、登录验证中断恢复、通用 Subagent 派发与紧凑回报契约 |
-| [`swiftscholar-read`](./skills/swiftscholar-read/SKILL.md) | 单篇/批量精读与本地课题归档 | `paper-fetch`*（本地 PDF 可选；链接/DOI 必需）* | 七章深度精读、一页纸速览卡、按需局部原文/双语/公式核对、课题目录落盘、批量 Subagent 提示词模板 |
-| [`swiftscholar-zotero`](./skills/swiftscholar-zotero/SKILL.md) | 双向 Zotero 精读流 | `paper-fetch`*（链接/DOI/补 PDF）* + 本地 Zotero CLI/MCP | 新文献入库建子笔记 + 存量 Zotero 集合补齐未精读条目；窄栏速览 HTML 模板；子代理隔离生成 + 主代理串行写库 |
-| [`swiftscholar-compare`](./skills/swiftscholar-compare/SKILL.md) | 多篇横向对比与组会汇报 | `paper-fetch`*（链接/DOI 必需）*，可选 Zotero CLI/MCP | 两阶段「并行单篇抽齐证据 → 主代理综合」；对比矩阵、Related Work 草稿、组会汇报大纲与口径不可直比提醒 |
-| [`swiftscholar-digest`](./skills/swiftscholar-digest/SKILL.md) | 追新筛选与 Paper Daily | `vowbook-rss`*（推荐订阅）* + `paper-fetch`*（仅 Top K）* | 先按标题/摘要打分初筛，再仅对 Top K 调备料与并行精读的成本控制流水线 |
-| [`swiftscholar-migrate`](./skills/swiftscholar-migrate/SKILL.md) | 网页版导出包无损迁移与过渡 | 核心迁移无需额外 CLI；可选 `paper-fetch`、`vowbook-rss`、Zotero CLI/MCP | 极速盘点 `aipaper-export-*.zip`、零重跑迁入本地课题库/Zotero，并激活补抓、横向对比与追新工作流 |
-| [`swiftscholar-exam`](./skills/swiftscholar-exam/SKILL.md) | 三轮课程备考与考卷级出题 | 可选 `vowbook-practice`、`paper-fetch`、`typst` | Stage 0 建档 + 一轮地毯扫盲 / 二轮专题串联 / 三轮题型冲刺；去稻草人 MCQ、全真闭卷 Mock、Typst/PDF 合订本与三关自动化 QA |
+| [`swiftscholar`](./skills/swiftscholar/SKILL.md) | 总编排 Hub 与批量备料 | `vowbook-paper-fetch`*（远程链接/DOI 必需）*，可选 `vowbook-rss` | 场景路由表、单篇/批量备料与可读性预检、登录验证中断恢复、通用 Subagent 派发与紧凑回报契约 |
+| [`swiftscholar-read`](./skills/swiftscholar-read/SKILL.md) | 单篇/批量精读与本地课题归档 | `vowbook-paper-fetch`*（本地 PDF 可选；链接/DOI 必需）* | 七章深度精读、一页纸速览卡、按需局部原文/双语/公式核对、课题目录落盘、批量 Subagent 提示词模板 |
+| [`swiftscholar-zotero`](./skills/swiftscholar-zotero/SKILL.md) | 双向 Zotero 精读流 | `vowbook-paper-fetch`*（链接/DOI/补 PDF）* + 本地 Zotero CLI/MCP | 新文献入库建子笔记 + 存量 Zotero 集合补齐未精读条目；窄栏速览 HTML 模板；子代理隔离生成 + 主代理串行写库 |
+| [`swiftscholar-compare`](./skills/swiftscholar-compare/SKILL.md) | 多篇横向对比与组会汇报 | `vowbook-paper-fetch`*（链接/DOI 必需）*，可选 Zotero CLI/MCP | 两阶段「并行单篇抽齐证据 → 主代理综合」；对比矩阵、Related Work 草稿、组会汇报大纲与口径不可直比提醒 |
+| [`swiftscholar-digest`](./skills/swiftscholar-digest/SKILL.md) | 追新筛选与 Paper Daily | `vowbook-rss`*（推荐订阅）* + `vowbook-paper-fetch`*（仅 Top K）* | 先按标题/摘要打分初筛，再仅对 Top K 调备料与并行精读的成本控制流水线 |
+| [`swiftscholar-migrate`](./skills/swiftscholar-migrate/SKILL.md) | 网页版导出包无损迁移与过渡 | 核心迁移无需额外 CLI；可选 `vowbook-paper-fetch`、`vowbook-rss`、Zotero CLI/MCP | 极速盘点 `aipaper-export-*.zip`、零重跑迁入本地课题库/Zotero，并激活补抓、横向对比与追新工作流 |
+| [`swiftscholar-exam`](./skills/swiftscholar-exam/SKILL.md) | 三轮课程备考与考卷级出题 | 可选 `vowbook-practice`、`vowbook-paper-fetch`、`typst` | Stage 0 建档 + 一轮地毯扫盲 / 二轮专题串联 / 三轮题型冲刺；去稻草人 MCQ、全真闭卷 Mock、Typst/PDF 合订本与三关自动化 QA |
 
 ## 典型场景示例
 
